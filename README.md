@@ -128,7 +128,7 @@ For a one-off formatted input, the smaller model may be the right call. When the
 Start with the smallest useful setup: one paragraph block, a limited toolbar, and slash commands disabled.
 
 ```groovy
-implementation("io.github.linreal:cascade-editor:1.10.1")
+implementation("io.github.linreal:cascade-editor:1.11.0")
 ```
 
 ```kotlin
@@ -689,20 +689,18 @@ Most of this logic lives in `editor/src/commonMain`, with platform-specific code
 
 ## Platform Requirements
 
-The development branch builds with Kotlin **2.4.21**, Compose Multiplatform
+Release 1.11.0 builds with Kotlin **2.4.21**, Compose Multiplatform
 **1.13.0**, Android Gradle Plugin **9.5.0**, and Gradle **9.8.2**.
-Compared with release 1.10.1 (Compose Multiplatform 1.12.2), builds from
-source and consumers of the resulting Maven artifacts need
-[Android `compileSdk` 37.1 and Kotlin 2.4.20+ for Wasm](https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html#other-migration-changes).
 
-Consumer minimums for 1.10.1 depend on the target:
+Consumer minimums for 1.11.0 depend on the target:
 
 | Target/toolchain | Requirement |
 |---|---|
 | Kotlin compiler — Android/JVM consumers | 2.3.0+ |
-| Kotlin compiler — KMP consumers with iOS or Wasm targets | 2.4.0+ |
+| Kotlin compiler — iOS consumers | 2.4.0+ |
+| Kotlin compiler — Wasm consumers | 2.4.20+ |
 | Android minSdk | 26 |
-| Android compileSdk | 37 |
+| Android compileSdk | 37.1 |
 | Android Gradle Plugin | 9.1.0+ |
 | iOS min version | 16.0 |
 | iOS targets | arm64, simulatorArm64 |
@@ -712,9 +710,8 @@ Consumer minimums for 1.10.1 depend on the target:
 | Web target | Kotlin/Wasm browser (`wasmJs`) |
 
 The Kotlin minimums follow the [compiler compatibility rules](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html#choose-compatible-language-and-api-versions).
-Android's `compileSdk` and AGP minimums also account for the AndroidX Compose
-1.12.1 dependency. See the [1.10.0 migration notes](CHANGELOG.md#1100---2026-11-05)
-for details. Swift package consumers use the packaged XCFramework and do not
+The [Compose Multiplatform 1.13.0 migration notes](https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html#other-migration-changes)
+explain the new Android and Wasm requirements. Swift package consumers use the packaged XCFramework and do not
 need a Kotlin or Gradle integration.
 
 ## Contributing
