@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Upgraded Compose Multiplatform from 1.12.2 to 1.13.0. Android consumers
+  need `compileSdk` 37.1 and Wasm consumers need Kotlin 2.4.20 or newer.
+  Android `minSdk` remains 26. See the [Compose migration notes](https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html#other-migration-changes).
+
 ## [1.10.1] - 2026-11-08
 
 ### Added

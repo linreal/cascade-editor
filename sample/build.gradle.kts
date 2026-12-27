@@ -14,7 +14,11 @@ val appVersionName = "1.0.0"
 kotlin {
     android {
         namespace = "io.github.linreal.cascade.sample"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -74,13 +78,9 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
-        getByName("desktopMain").dependencies {
-            implementation(compose.desktop.currentOs)
-        }
         getByName("desktopTest") {
             dependencies {
                 implementation(libs.compose.ui.test)
-                implementation(compose.desktop.currentOs)
             }
         }
     }

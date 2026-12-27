@@ -27,7 +27,11 @@ kotlin {
 
     android {
         namespace = "io.github.linreal.cascade.editor"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -92,7 +96,6 @@ kotlin {
         getByName("desktopTest") {
             dependencies {
                 implementation(libs.compose.ui.test)
-                implementation(compose.desktop.currentOs)
             }
         }
     }

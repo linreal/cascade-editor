@@ -1,6 +1,6 @@
 # CascadeEditor iOS SDK dependency notices
 
-This inventory covers the dependencies linked into the distributed
+This inventory covers the dependencies linked into the accompanying
 `CascadeEditor.xcframework` for version 1.10.1. CascadeEditor itself is licensed
 under the MIT License in the repository root.
 
@@ -10,14 +10,14 @@ The following linked component families are distributed under the Apache
 License 2.0:
 
 - Kotlin standard library 2.4.21
-- Compose Multiplatform runtime, animation, foundation, UI, and resources 1.12.2
-- Jetpack/AndroidX annotation, collection, lifecycle, navigation-event, and
+- Compose Multiplatform runtime, animation, foundation, UI, and resources 1.13.0
+- Jetpack/AndroidX annotation, collection, graphics, lifecycle, navigation-event, and
   saved-state multiplatform artifacts resolved by Compose Multiplatform
-- kotlinx.coroutines 1.9.0
+- kotlinx.coroutines 1.11.0
 - kotlinx.serialization 1.12.0
-- kotlinx.atomicfu 0.28.0
+- kotlinx.atomicfu 0.32.1
 - JetBrains Markdown 0.7.18
-- Skiko 0.150.2
+- Skiko 0.156.1
 
 The full Apache License 2.0 text is included in
 `JetBrains-Markdown-Apache-2.0.txt`.
@@ -39,7 +39,7 @@ The Skiko binary may include the following Skia third-party components:
 - libwebp
 - Piex
 - zlib
-- Skia modules including skottie, skparagraph, skresources, sksg, skshaper,
+- Skia modules including skparagraph, skresources, sksg, skshaper,
   skunicode, and SVG
 
 Their upstream notices and license files are maintained with the corresponding
